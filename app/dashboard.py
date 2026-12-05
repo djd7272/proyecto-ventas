@@ -33,3 +33,20 @@ c3.metric("Unidades vendidas", f"{int(f['cantidad'].sum()):,}")
 c4.metric("Número de ventas", f"{len(f):,}")
 c5.metric("Descuento promedio", f"{f['descuento'].mean():.1f}%")
 c6.metric("Producto más vendido ($)", f.groupby("producto")["total"].sum().idxmax())
+
+# ---------- 6 GRAFICAS ----------
+st.subheader("Visualizaciones")
+g1, g2 = st.columns(2)
+g1.plotly_chart(px.bar(f.groupby("producto")["total"].sum().reset_index(),
+                       x="producto", y="total", title="Ventas por producto"), use_container_width=True)
+g2.plotly_chart(px.line(f.groupby("mes")["total"].sum().reset_index(),
+                        x="mes", y="total", markers=True, title="Tendencia mensual de ventas"), use_container_width=True)
+
+g3, g4 = st.columns(2)
+g3.plotly_chart(px.pie(f, names="region", values="total", title="Ventas por región"), use_container_width=True)
+g4.plotly_chart(px.histogram(f, x="total", nbins=30, title="Distribución del total de ventas"), use_container_width=True)
+
+g5, g6 = st.columns(2)
+g5.plotly_chart(px.box(f, x="categoria", y="total", title="Ventas por categoría"), use_container_width=True)
+g6.plotly_chart(px.scatter(f, x="precio_unitario", y="total", color="categoria",
+                           title="Precio unitario vs total"), use_container_width=True)
