@@ -4,6 +4,6 @@ Proyecto final integrador: Docker, Git/GitHub, procesamiento de datos, dashboard
 
 ## Integrantes
 - Hector Duran Lopez
-- Francisco Ortiz Alarcon
+- Francisco Jesus Ortiz Alarcon
 
 (Se completará al finalizar.)
