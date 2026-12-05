@@ -1,0 +1,4 @@
+Modelo,Accuracy,Precision,Recall,F1
+Random Forest,0.99,0.9804,1.0,0.9901
+Árbol de Decisión,0.94,0.9231,0.96,0.9412
+Regresión Logística,0.93,0.9216,0.94,0.9307

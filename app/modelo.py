@@ -44,3 +44,9 @@ for nombre, m in modelos.items():
 tabla = pd.DataFrame(resultados).sort_values("F1", ascending=False).reset_index(drop=True)
 print("\n=== TABLA COMPARATIVA ===")
 print(tabla.to_string(index=False))
+mejor = tabla.loc[0, "Modelo"]
+os.makedirs("models", exist_ok=True)
+joblib.dump(modelos[mejor], "models/mejor_modelo.pkl")
+tabla.to_csv("models/comparacion_modelos.csv", index=False)
+print(f"\n✅ Mejor modelo seleccionado automáticamente: {mejor}")
+print("Modelo guardado en models/mejor_modelo.pkl")
