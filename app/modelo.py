@@ -15,3 +15,15 @@ y = df[TARGET]
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y)
 print(f"Entrenamiento: {len(X_train)} | Prueba: {len(X_test)}")
+
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+
+modelos = {
+    "Regresión Logística": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+    "Árbol de Decisión": DecisionTreeClassifier(max_depth=6, random_state=42),
+    "Random Forest": RandomForestClassifier(n_estimators=150, random_state=42),
+}
