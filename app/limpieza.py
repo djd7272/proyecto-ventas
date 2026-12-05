@@ -15,9 +15,9 @@ df = df.drop_duplicates()
 for col in ["producto", "categoria", "region"]:
     df[col] = df[col].str.strip().str.title()
 
-df["fecha"] = pd.to_datetime(df["fecha"], format="mixed", dayfirst=True, errors="coerce")
-reporte["fechas_invalidas"] = int(df["fecha"].isna().sum())
-df = df.dropna(subset=["fecha"])
+fecha_iso = pd.to_datetime(df["fecha"], format="%Y-%m-%d", errors="coerce")
+fecha_dmy = pd.to_datetime(df["fecha"], format="%d/%m/%Y", errors="coerce")
+df["fecha"] = fecha_iso.fillna(fecha_dmy)
 
 # 3. Registros invalidos
 mask_inv = (df["cantidad"] < 0) | (df["precio_unitario"] < 0)
