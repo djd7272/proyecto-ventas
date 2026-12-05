@@ -18,3 +18,13 @@ for col in ["producto", "categoria", "region"]:
 df["fecha"] = pd.to_datetime(df["fecha"], format="mixed", dayfirst=True, errors="coerce")
 reporte["fechas_invalidas"] = int(df["fecha"].isna().sum())
 df = df.dropna(subset=["fecha"])
+
+# 3. Registros invalidos
+mask_inv = (df["cantidad"] < 0) | (df["precio_unitario"] < 0)
+reporte["invalidos_eliminados"] = int(mask_inv.sum())
+df = df[~mask_inv]
+
+# 4. Valores nulos
+reporte["nulos_detectados"] = int(df.isnull().sum().sum())
+df["cantidad"] = df["cantidad"].fillna(df["cantidad"].median())
+df["precio_unitario"] = df["precio_unitario"].fillna(df["precio_unitario"].median())
