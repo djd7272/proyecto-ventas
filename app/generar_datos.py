@@ -30,3 +30,11 @@ df = pd.DataFrame({
     "descuento": np.random.choice([0, 5, 10, 15, 20], n),
 })
 df["total"] = (df["cantidad"] * df["precio_unitario"] * (1 - df["descuento"] / 100)).round(2)
+
+# ---- Errores intencionales (para demostrar la limpieza) ----
+df.loc[5:10, "cantidad"] = np.nan
+df.loc[20:25, "precio_unitario"] = np.nan
+df.loc[30, "cantidad"] = -5
+df.loc[31, "precio_unitario"] = -100
+df.loc[40:45, "region"] = ["norte", "NORTE", " Sur", "sur ", "CENTRO", "este"]
+df.loc[50, "fecha"] = "15/03/2024"
