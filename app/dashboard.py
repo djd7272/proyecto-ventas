@@ -21,4 +21,15 @@ f = df[(df["region"].isin(regiones)) &
 
 if f.empty:
     st.warning("No hay datos con los filtros seleccionados.")
-    st.stop()
+    st.stop()   
+    
+# ---------- 6 KPIs ----------
+st.subheader("Indicadores clave")
+c1, c2, c3 = st.columns(3)
+c4, c5, c6 = st.columns(3)
+c1.metric("Ventas totales", f"${f['total'].sum():,.0f}")
+c2.metric("Venta promedio", f"${f['total'].mean():,.0f}")
+c3.metric("Unidades vendidas", f"{int(f['cantidad'].sum()):,}")
+c4.metric("Número de ventas", f"{len(f):,}")
+c5.metric("Descuento promedio", f"{f['descuento'].mean():.1f}%")
+c6.metric("Producto más vendido ($)", f.groupby("producto")["total"].sum().idxmax())
