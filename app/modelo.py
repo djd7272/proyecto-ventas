@@ -27,3 +27,20 @@ modelos = {
     "Árbol de Decisión": DecisionTreeClassifier(max_depth=6, random_state=42),
     "Random Forest": RandomForestClassifier(n_estimators=150, random_state=42),
 }
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+resultados = []
+for nombre, m in modelos.items():
+    m.fit(X_train, y_train)
+    pred = m.predict(X_test)
+    resultados.append({
+        "Modelo": nombre,
+        "Accuracy": round(accuracy_score(y_test, pred), 4),
+        "Precision": round(precision_score(y_test, pred), 4),
+        "Recall": round(recall_score(y_test, pred), 4),
+        "F1": round(f1_score(y_test, pred), 4),
+    })
+
+tabla = pd.DataFrame(resultados).sort_values("F1", ascending=False).reset_index(drop=True)
+print("\n=== TABLA COMPARATIVA ===")
+print(tabla.to_string(index=False))
