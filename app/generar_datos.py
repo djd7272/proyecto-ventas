@@ -38,3 +38,10 @@ df.loc[30, "cantidad"] = -5
 df.loc[31, "precio_unitario"] = -100
 df.loc[40:45, "region"] = ["norte", "NORTE", " Sur", "sur ", "CENTRO", "este"]
 df.loc[50, "fecha"] = "15/03/2024"
+
+# ---- Duplicados y guardado ----
+df = pd.concat([df, df.iloc[100:110]], ignore_index=True)
+
+os.makedirs("data", exist_ok=True)
+df.to_csv("data/ventas_original.csv", index=False)
+print("Dataset original generado:", df.shape)
