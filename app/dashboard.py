@@ -50,3 +50,9 @@ g5, g6 = st.columns(2)
 g5.plotly_chart(px.box(f, x="categoria", y="total", title="Ventas por categoría"), use_container_width=True)
 g6.plotly_chart(px.scatter(f, x="precio_unitario", y="total", color="categoria",
                            title="Precio unitario vs total"), use_container_width=True)
+
+# ---------- DESCARGA ----------
+st.subheader("Reporte")
+st.download_button("⬇️ Descargar reporte CSV (datos filtrados)",
+                   f.to_csv(index=False).encode("utf-8"),
+                   file_name="reporte_ventas.csv", mime="text/csv")
