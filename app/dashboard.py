@@ -56,3 +56,33 @@ st.subheader("Reporte")
 st.download_button("⬇️ Descargar reporte CSV (datos filtrados)",
                    f.to_csv(index=False).encode("utf-8"),
                    file_name="reporte_ventas.csv", mime="text/csv")
+                  
+# ---------- MACHINE LEARNING ----------
+st.header("🤖 Predicción de ingreso de una venta")
+
+if os.path.exists("models/comparacion_modelos.csv"):
+    st.subheader("Comparación de modelos entrenados")
+    st.dataframe(pd.read_csv("models/comparacion_modelos.csv"))
+
+if os.path.exists("models/mejor_modelo.pkl"):
+    modelo = joblib.load("models/mejor_modelo.pkl")
+    col1, col2, col3 = st.columns(3)
+    cant = col1.number_input("Cantidad", 1, 50, 5)
+    precio = col2.number_input("Precio unitario", 100.0, 6000.0, 1500.0)
+    desc = col3.selectbox("Descuento %", [0, 5, 10, 15, 20])
+    mes_in = col1.slider("Mes", 1, 12, 6)
+    dia = col2.slider("Día de la semana (0=lunes)", 0, 6, 2)
+
+    if st.button("Predecir"):
+        entrada = pd.DataFrame([{"cantidad": cant, "precio_unitario": precio,
+                                 "descuento": desc, "mes": mes_in, "dia_semana": dia}])
+        pred = modelo.predict(entrada)[0]
+        if hasattr(modelo, "predict_proba"):
+            prob = modelo.predict_proba(entrada)[0][1]
+            st.info(f"Probabilidad de ingreso alto: {prob:.1%}")
+        if pred == 1:
+            st.success("Ingreso ALTO ✅")
+        else:
+            st.error("Ingreso BAJO ⚠️")
+else:
+    st.warning("Primero entrena el modelo: python app/modelo.py") 
